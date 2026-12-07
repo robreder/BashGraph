@@ -131,7 +131,8 @@ def main():
                          for sig in (signal.SIGHUP, signal.SIGTERM)}
     try:
         session.setup()
-        process = subprocess.Popen([sys.executable, str(BASE / "bashgraph.py"), *sys.argv[1:]])
+        runner = "import sys; sys.path.insert(0, sys.argv[1]); from bashgraph import main; sys.exit(main())"
+        process = subprocess.Popen([sys.executable, "-c", runner, str(BASE), *sys.argv[1:]])
         return process.wait()
     except (OSError, RuntimeError, InterruptedError, KeyboardInterrupt) as exc:
         print(f"BashGraph: {exc or 'Abgebrochen'}", file=sys.stderr)

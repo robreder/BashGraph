@@ -20,7 +20,7 @@ Im Projektordner in einem normalen Terminal ausführen:
 python3 bashgraph.py
 ```
 
-Alternativ kann das Shell-Skript `./start-bashgraph.sh` aufgerufen werden. Es startet dasselbe Python-Programm und funktioniert auch, wenn es mit seinem Pfad aus einem anderen Verzeichnis aufgerufen wird. Für die Dauer der Sitzung legt es, falls nicht bereits vorhanden, `~/.bashgraph.sh` an und ergänzt einen markierten Block in `~/.bashrc`. Dadurch werden auch lokale Untershells erkannt. Beim normalen Beenden der Sitzung oder Schließen des Fensters entfernt es den Block und die selbst angelegte Datei wieder. Ein symbolischer Link `~/.bashrc` bleibt erhalten; geändert wird dessen Ziel. Andere Ergänzungen an der `.bashrc` bleiben nach Möglichkeit erhalten.
+Alternativ kann das Shell-Skript `./start-bashgraph.sh` aufgerufen werden. Beide Startarten finden die Projektdateien automatisch und funktionieren auch bei Aufruf über ihren Pfad aus einem anderen Verzeichnis. Für die Dauer der Sitzung wird, falls nicht bereits vorhanden, `~/.bashgraph.sh` angelegt und ein markierter Block in `~/.bashrc` ergänzt. Dadurch werden auch lokale Untershells erkannt. Beim normalen Beenden der Sitzung oder Schließen des Fensters werden der Block und die selbst angelegte Datei wieder entfernt. Ein symbolischer Link `~/.bashrc` bleibt erhalten; geändert wird dessen Ziel. Andere Ergänzungen an der `.bashrc` bleiben nach Möglichkeit erhalten.
 
 Eine bestehende `~/.bashgraph.sh` wird nie überschrieben oder gelöscht. Ist ihr Inhalt anders als die Projektversion oder ist sie ein symbolischer Link, bricht der Starter mit einem Hinweis ab. Die lokale Einrichtung ist jeweils nur für eine Sitzung gleichzeitig möglich; dazu verwendet sie `~/.bashgraph-local.lock`. Bei `SIGKILL`, Stromausfall oder anderem unerwarteten Abbruch kann die Bereinigung ausbleiben. In diesem Fall müssen der markierte temporäre Block in `.bashrc`, die gegebenenfalls angelegte `.bashgraph.sh` und das Lock-Verzeichnis nach Prüfung manuell entfernt werden. Werden die temporären Einträge während der Sitzung verändert oder die `.bashrc` ersetzt, verzichtet der Starter auf unsichere Änderungen und gibt einen Hinweis aus. Gleichzeitige externe Änderungen während der Bereinigung sind nicht vollständig abgesichert.
 
@@ -28,13 +28,7 @@ Die erste Bash wird automatisch integriert. `exit` beendet sie und schließt das
 
 ## Weitere lokale Bash-Shells
 
-Beim Start über `./start-bashgraph.sh` erfolgt die Einbindung für die Dauer der Sitzung automatisch. Beim direkten Aufruf von `python3 bashgraph.py` kann die Integration stattdessen einmalig in der eigenen `~/.bashrc` eingebunden werden. Den Pfad entsprechend dem tatsächlichen Projektordner anpassen:
-
-```bash
-source /home/robreder/Data/Projects/BashGraph/bashgraph.sh
-```
-
-Die Zeile muss direkt in der `.bashrc` stehen, nicht nur in einer bedingt ausgeführten Funktion. Nach der Änderung BashGraph neu starten. Die Integration ist mehrfaches Einbinden innerhalb derselben Bash gewohnt. Sie ist nur in interaktiven Bash-Shells mit Terminalausgabe aktiv. BashGraph ändert die `.bashrc` nicht selbst.
+Beim Start über `./start-bashgraph.sh` oder `python3 bashgraph.py` erfolgt die Einbindung für die Dauer der Sitzung automatisch. Eine manuelle Pfadanpassung ist nicht nötig. Die Integration ist mehrfaches Einbinden innerhalb derselben Bash gewohnt. Sie ist nur in interaktiven Bash-Shells mit Terminalausgabe aktiv.
 
 Beispiel im BashGraph-Terminal: `bash`, nochmals `bash`, anschließend zweimal `exit`. Das Fenster sollte jeweils die aktuelle Shell und danach den Rückweg anzeigen.
 

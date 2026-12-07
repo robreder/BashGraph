@@ -4,6 +4,7 @@ import re
 import select
 import shlex
 import subprocess
+import sys
 import tempfile
 import time
 import tkinter as tk
@@ -92,6 +93,12 @@ class ViewerTests(unittest.TestCase):
 
 class LocalSessionTests(unittest.TestCase):
     def test_launcher_restores_home_after_exit(self):
+        self.check_launcher([str(BASE / "start-bashgraph.sh")])
+
+    def test_python_entrypoint_restores_home_after_exit(self):
+        self.check_launcher([sys.executable, str(BASE / "bashgraph.py")])
+
+    def check_launcher(self, command):
         try:
             root = tk.Tk()
         except tk.TclError:
@@ -104,7 +111,7 @@ class LocalSessionTests(unittest.TestCase):
             master, slave = pty.openpty()
             process = None
             try:
-                process = subprocess.Popen([str(BASE / "start-bashgraph.sh")],
+                process = subprocess.Popen(command, cwd=home,
                                            stdin=slave, stdout=slave, stderr=slave,
                                            env=dict(os.environ, HOME=str(home)),
                                            start_new_session=True)
@@ -121,6 +128,16 @@ class LocalSessionTests(unittest.TestCase):
                 self.assertIn(b"bashgraph-test> ", output)
                 self.assertTrue((home / ".bashgraph.sh").exists())
                 self.assertIn("BashGraph temporary", rc.read_text())
+                os.write(master, b"bash -ic 'declare -F _bashgraph_emit && echo INTEGRATION_OK'\n")
+                deadline = time.monotonic() + 10
+                output = b""
+                while b"_bashgraph_emit\r\nINTEGRATION_OK" not in output and time.monotonic() < deadline:
+                    ready, _, _ = select.select([master], [], [], 0.1)
+                    if ready:
+                        output += os.read(master, 8192)
+                    if process.poll() is not None:
+                        break
+                self.assertIn(b"_bashgraph_emit\r\nINTEGRATION_OK", output)
                 os.write(master, b"exit\n")
                 self.assertEqual(process.wait(timeout=10), 0)
                 self.assertEqual(rc.read_text(), "PS1='bashgraph-test> '\n")

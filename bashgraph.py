@@ -234,4 +234,5 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from local_session import main as session_main
+    sys.exit(session_main())
