@@ -2,6 +2,10 @@
 
 BashGraph startet eine Bash im **bestehenden Terminal** und öffnet daneben ein Fenster mit dem beobachteten Shell-Verlauf. Die Eingaben bleiben im Terminal; das Fenster zeigt die aktuelle Shell blau, den übrigen aktiven Pfad grün und bereits verlassene Knoten grau. Ein Mausklick ändert die aktuelle Shell nicht. Ein Hostwechsel wird markiert. Der Verlauf existiert nur für die laufende Sitzung.
 
+![BashGraph-Fenster mit drei ineinander verschachtelten Bash-Shells; die dritte Shell ist aktiv](docs/bashgraph-stufe-3.png)
+
+Beispielansicht mit drei Shell-Knoten; Benutzername, Rechnername und Prozessnummern sind beispielhaft.
+
 ## Voraussetzungen
 
 - Linux, Bash, Python 3.10 oder neuer und das Python-Modul `tkinter` (auf Debian/Ubuntu gegebenenfalls das Paket `python3-tk`).
